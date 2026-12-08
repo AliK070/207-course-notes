@@ -23,23 +23,65 @@ hide empty members
 abstract class Item {
   - title : String
   - catalogueNumber : String
+  + Item(title : String, catalogueNumber : String)
   + getTitle() : String
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+class Book {
+  + Book(title : String, catalogueNumber : String)
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class DVD {
+  + DVD(title : String, catalogueNumber : String)
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class ReferenceItem {
+  + ReferenceItem(title : String, catalogueNumber : String)
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+abstract class BorrowableItem {
+  - loanPeriodWeeks : int
+  - onLoan : boolean
+  + BorrowableItem(title : String, catalogueNumber : String, loanPeriodWeeks : int)
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+  + borrow() : void
+  + returnItem() : void
+  + addHold(hold : Hold) : void
+}
 
-' TODO: add the arrows between all of your types.
+interface Borrowable {
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+  + borrow() : void
+  + returnItem() : void
+}
+
+class Member {
+  - memberNumber : String
+  + borrow(item : BorrowableItem) : void
+  + placeHold(item : BorrowableItem) : Hold
+}
+
+class Librarian {
+  + addItem(item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Hold {
+  + Hold(member : Member, item : BorrowableItem)
+}
+
+Item <|-- BorrowableItem
+Item <|-- ReferenceItem
+BorrowableItem <|-- Book
+BorrowableItem <|-- DVD
+Borrowable <|.. BorrowableItem
+
+Member "1" -- "0..*" Hold : places
+BorrowableItem "1" -- "0..*" Hold : has
+Librarian ..> Item : adds
+Librarian ..> Member : waives fee for
 
 @enduml

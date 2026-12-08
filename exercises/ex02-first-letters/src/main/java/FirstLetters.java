@@ -1,6 +1,3 @@
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Exercise (Chapter 1: Introduction to Java) — Strings and StringBuilder.
  *
@@ -28,11 +25,9 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        StringBuilder result = new StringBuilder("");
-        String[] m = words.split(" ");
-        for (String w : m) {
-            result.append(w.charAt(0));
+        StringBuilder result = new StringBuilder();
+        for (String word : words.split(" ")) {
+            result.append(word.charAt(0));
         }
         return result.toString();
     }

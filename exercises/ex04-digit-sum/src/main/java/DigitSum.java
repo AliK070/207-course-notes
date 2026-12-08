@@ -23,13 +23,11 @@ public class DigitSum {
     public static int digitSum(int n) {
 
         int total = 0;
-        n = Math.abs(n);
-        while (n > 0) {
-            total += n % 10;
-            n /= 10;
+        long remaining = Math.abs((long) n);
+        while (remaining > 0) {
+            total += remaining % 10;
+            remaining /= 10;
         }
-    return total;
-
-
+        return total;
     }
 }
